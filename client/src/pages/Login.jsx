@@ -42,8 +42,24 @@ export default function Login() {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <h1>Sign in</h1>
-        <p>EventSphere — academic &amp; institutional events</p>
+        <div style={{ textAlign: 'center', marginBottom: '0.5rem' }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: 48,
+            height: 48,
+            borderRadius: '14px',
+            background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
+            fontSize: '1.3rem',
+            marginBottom: '0.75rem',
+            boxShadow: '0 4px 15px rgba(99, 102, 241, 0.3)',
+          }}>
+            ✦
+          </div>
+        </div>
+        <h1 style={{ textAlign: 'center' }}>Welcome back</h1>
+        <p style={{ textAlign: 'center' }}>Sign in to your EventSphere account</p>
         {error && <div className="alert alert-error">{error}</div>}
         <form onSubmit={submit}>
           <label>
@@ -71,14 +87,15 @@ export default function Login() {
           <button
             type="submit"
             className="btn btn-primary"
-            style={{ width: '100%', padding: '0.7rem 1rem' }}
+            style={{ width: '100%', padding: '0.7rem 1rem', marginTop: '0.25rem' }}
             disabled={submitting}
           >
             {submitting ? 'Signing in…' : 'Continue'}
           </button>
         </form>
-        <p style={{ marginTop: '1.25rem', marginBottom: 0, textAlign: 'center' }}>
-          No account? <Link to="/register">Register</Link>
+        <div className="auth-divider">or</div>
+        <p style={{ marginBottom: 0, textAlign: 'center', fontSize: '0.9rem' }}>
+          Don't have an account? <Link to="/register">Create one</Link>
         </p>
       </div>
     </div>

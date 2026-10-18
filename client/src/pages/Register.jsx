@@ -47,8 +47,24 @@ export default function Register() {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <h1>Create account</h1>
-        <p>New accounts join as participants. Admins can promote roles later.</p>
+        <div style={{ textAlign: 'center', marginBottom: '0.5rem' }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: 48,
+            height: 48,
+            borderRadius: '14px',
+            background: 'linear-gradient(135deg, var(--accent2), var(--accent))',
+            fontSize: '1.3rem',
+            marginBottom: '0.75rem',
+            boxShadow: '0 4px 15px rgba(16, 185, 129, 0.3)',
+          }}>
+            ✦
+          </div>
+        </div>
+        <h1 style={{ textAlign: 'center' }}>Create account</h1>
+        <p style={{ textAlign: 'center' }}>Join EventSphere — new accounts start as participants</p>
         {error && <div className="alert alert-error">{error}</div>}
         <form onSubmit={submit}>
           <label>
@@ -82,31 +98,32 @@ export default function Register() {
             />
           </label>
           <label>
-            Organization (optional)
+            Organization
             <input
               value={form.organization}
               onChange={(e) => setForm({ ...form, organization: e.target.value })}
-              placeholder="University / Company"
+              placeholder="University / Company (optional)"
             />
           </label>
           <label>
-            Phone (optional)
+            Phone
             <input
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
-              placeholder="+91 98765 43210"
+              placeholder="+91 98765 43210 (optional)"
             />
           </label>
           <button
             type="submit"
             className="btn btn-primary"
-            style={{ width: '100%', padding: '0.7rem 1rem' }}
+            style={{ width: '100%', padding: '0.7rem 1rem', marginTop: '0.25rem' }}
             disabled={submitting}
           >
             {submitting ? 'Creating account…' : 'Register'}
           </button>
         </form>
-        <p style={{ marginTop: '1.25rem', marginBottom: 0, textAlign: 'center' }}>
+        <div className="auth-divider">or</div>
+        <p style={{ marginBottom: 0, textAlign: 'center', fontSize: '0.9rem' }}>
           Already have an account? <Link to="/login">Sign in</Link>
         </p>
       </div>

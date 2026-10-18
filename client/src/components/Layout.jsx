@@ -44,39 +44,65 @@ export default function Layout({ children }) {
         <nav>
           {NAV_ITEMS.map((item) => (
             <NavLink key={item.to} to={item.to} end={item.end} className={linkClass}>
-              <span style={{ fontSize: '0.75rem', opacity: 0.7 }}>{item.icon}</span>
+              <span style={{ fontSize: '0.72rem', opacity: 0.65, width: '16px', textAlign: 'center', flexShrink: 0 }}>{item.icon}</span>
               {item.label}
             </NavLink>
           ))}
+
+          {/* Divider before staff items */}
+          {STAFF_NAV.filter(shouldShow).length > 0 && (
+            <div style={{
+              height: '1px',
+              background: 'linear-gradient(90deg, var(--border), transparent)',
+              margin: '0.5rem 0.4rem',
+              opacity: 0.6,
+            }} />
+          )}
+
           {STAFF_NAV.filter(shouldShow).map((item) => (
             <NavLink key={item.to} to={item.to} className={linkClass}>
-              <span style={{ fontSize: '0.75rem', opacity: 0.7 }}>{item.icon}</span>
+              <span style={{ fontSize: '0.72rem', opacity: 0.65, width: '16px', textAlign: 'center', flexShrink: 0 }}>{item.icon}</span>
               {item.label}
             </NavLink>
           ))}
         </nav>
         <div className="sidebar-footer">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.6rem' }}>
             <div
               style={{
-                width: 32,
-                height: 32,
+                width: 34,
+                height: 34,
                 borderRadius: '50%',
                 background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '0.8rem',
+                fontSize: '0.78rem',
                 fontWeight: 700,
                 color: '#fff',
                 flexShrink: 0,
+                boxShadow: '0 2px 8px rgba(99, 102, 241, 0.2)',
               }}
             >
               {user?.name?.charAt(0)?.toUpperCase() || '?'}
             </div>
-            <div>
-              <div style={{ fontWeight: 600, color: 'var(--text)', fontSize: '0.88rem' }}>{user?.name}</div>
-              <div style={{ fontSize: '0.72rem', textTransform: 'capitalize', color: 'var(--muted)' }}>
+            <div style={{ minWidth: 0 }}>
+              <div style={{
+                fontWeight: 600,
+                color: 'var(--text)',
+                fontSize: '0.85rem',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+              }}>
+                {user?.name}
+              </div>
+              <div style={{
+                fontSize: '0.7rem',
+                textTransform: 'capitalize',
+                color: 'var(--accent-light)',
+                fontWeight: 500,
+              }}>
                 {user?.role}
               </div>
             </div>
@@ -84,7 +110,7 @@ export default function Layout({ children }) {
           <button
             type="button"
             className="btn btn-ghost"
-            style={{ width: '100%' }}
+            style={{ width: '100%', fontSize: '0.82rem' }}
             onClick={logout}
           >
             Log out

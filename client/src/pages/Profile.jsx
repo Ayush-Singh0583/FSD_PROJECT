@@ -32,45 +32,38 @@ export default function Profile() {
     }
   };
 
+  const joined = user?.createdAt
+    ? new Date(user.createdAt).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })
+    : null;
+
   return (
     <div className="page-enter">
       <h1 className="page-title">Profile</h1>
-      <p className="page-sub">Update your contact details</p>
-      <div className="panel" style={{ maxWidth: 480 }}>
+      <p className="page-sub">Manage your account details and personal information.</p>
+
+      <div className="panel" style={{ maxWidth: 520 }}>
         {msg && <div className="msg-success">{msg}</div>}
 
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '1rem',
-          marginBottom: '1.5rem',
-          paddingBottom: '1.25rem',
-          borderBottom: '1px solid var(--border)',
-        }}>
-          <div
-            style={{
-              width: 52,
-              height: 52,
-              borderRadius: '50%',
-              background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '1.2rem',
-              fontWeight: 700,
-              color: '#fff',
-              flexShrink: 0,
-            }}
-          >
+        {/* Profile Header */}
+        <div className="profile-header">
+          <div className="profile-avatar">
             {user?.name?.charAt(0)?.toUpperCase() || '?'}
           </div>
-          <div>
-            <div style={{ fontWeight: 600, fontSize: '1.05rem' }}>{user?.name}</div>
-            <div style={{ color: 'var(--muted)', fontSize: '0.85rem' }}>{user?.email}</div>
-            <span className="badge" style={{ marginTop: '0.35rem', textTransform: 'capitalize' }}>{user?.role}</span>
+          <div className="profile-info">
+            <h3 className="profile-name">{user?.name || 'Unknown'}</h3>
+            <p className="profile-email">{user?.email}</p>
+            <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', flexWrap: 'wrap' }}>
+              <span className="badge badge-info" style={{ textTransform: 'capitalize' }}>{user?.role}</span>
+              {joined && (
+                <span style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>
+                  Joined {joined}
+                </span>
+              )}
+            </div>
           </div>
         </div>
 
+        {/* Profile Form */}
         <form onSubmit={save} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <label>
             Name
@@ -84,7 +77,7 @@ export default function Profile() {
             Phone
             <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 98765 43210" />
           </label>
-          <button type="submit" className="btn btn-primary" style={{ marginTop: '0.25rem' }} disabled={saving}>
+          <button type="submit" className="btn btn-primary" style={{ marginTop: '0.35rem' }} disabled={saving}>
             {saving ? 'Saving…' : 'Save changes'}
           </button>
         </form>

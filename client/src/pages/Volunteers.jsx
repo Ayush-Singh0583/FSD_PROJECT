@@ -63,14 +63,23 @@ export default function Volunteers() {
     }
   };
 
+  const statusStyle = (status) => {
+    if (status === 'completed') return 'badge-published';
+    if (status === 'in_progress') return 'badge-info';
+    return 'badge-draft';
+  };
+
+  const completedCount = rows.filter((r) => r.status === 'completed').length;
+  const completionPct = rows.length > 0 ? Math.round((completedCount / rows.length) * 100) : 0;
+
   return (
     <div className="page-enter">
-      <h1 className="page-title">Volunteer coordination</h1>
+      <h1 className="page-title">Volunteer Coordination</h1>
       <p className="page-sub">Assign responsibilities and track execution tasks.</p>
       {err && <div className="alert alert-error">{err}</div>}
       {msg && <div className="msg-success">{msg}</div>}
 
-      <div className="panel">
+      <div className="panel" style={{ maxWidth: 360 }}>
         <label>
           Event
           <select value={eventId} onChange={(e) => setEventId(e.target.value)}>
@@ -83,34 +92,65 @@ export default function Volunteers() {
         </label>
       </div>
 
+      {/* Task Completion Summary */}
+      {rows.length > 0 && (
+        <div className="panel" style={{ maxWidth: 360 }}>
+          <div className="progress-label">
+            <span>Tasks Completed</span>
+            <span className="progress-value">{completedCount}/{rows.length} ({completionPct}%)</span>
+          </div>
+          <div className="progress-bar">
+            <div
+              className="progress-bar-fill"
+              style={{
+                width: `${completionPct}%`,
+                background: 'linear-gradient(90deg, var(--accent2), var(--accent2-light))',
+              }}
+            />
+          </div>
+        </div>
+      )}
+
       {['admin', 'organizer'].includes(user?.role) && users.length > 0 && (
         <form className="panel" onSubmit={assign}>
-          <h3 style={{ marginTop: 0 }}>New assignment</h3>
-          <label>
-            Volunteer user
-            <select value={volunteerId} onChange={(e) => setVolunteerId(e.target.value)}>
-              {users.map((u) => (
-                <option key={u._id} value={u._id}>
-                  {u.name} ({u.role})
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Role title
-            <input value={title} onChange={(e) => setTitle(e.target.value)} required placeholder="e.g. Stage coordinator" />
-          </label>
-          <label>
+          <h3 className="panel-title">
+            <span className="panel-title-icon">➕</span> New Assignment
+          </h3>
+          <div className="form-grid">
+            <label>
+              Volunteer user
+              <select value={volunteerId} onChange={(e) => setVolunteerId(e.target.value)}>
+                {users.map((u) => (
+                  <option key={u._id} value={u._id}>
+                    {u.name} ({u.role})
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Role title
+              <input value={title} onChange={(e) => setTitle(e.target.value)} required placeholder="e.g. Stage coordinator" />
+            </label>
+          </div>
+          <label style={{ marginTop: '0.75rem' }}>
             Responsibilities (one per line)
-            <textarea value={responsibilities} onChange={(e) => setResponsibilities(e.target.value)} placeholder="Manage stage setup&#10;Coordinate speakers" />
+            <textarea value={responsibilities} onChange={(e) => setResponsibilities(e.target.value)} placeholder={"Manage stage setup\nCoordinate speakers"} />
           </label>
-          <button type="submit" className="btn btn-primary" style={{ marginTop: '0.5rem' }}>
+          <button type="submit" className="btn btn-primary" style={{ marginTop: '0.75rem' }}>
             Assign
           </button>
         </form>
       )}
 
       <div className="panel">
+        <h3 className="panel-title">
+          <span className="panel-title-icon">◑</span> Assignments
+          {rows.length > 0 && (
+            <span className="badge" style={{ marginLeft: 'auto', fontSize: '0.7rem' }}>
+              {rows.length} total
+            </span>
+          )}
+        </h3>
         <div className="table-wrap">
           <table>
             <thead>
@@ -127,10 +167,21 @@ export default function Volunteers() {
                   <td style={{ fontWeight: 500 }}>{r.volunteer?.name}</td>
                   <td>{r.title}</td>
                   <td>
-                    <span className={`badge ${r.status === 'completed' ? 'badge-published' : ''}`}>{r.status}</span>
+                    <span className={`badge ${statusStyle(r.status)}`}>{r.status}</span>
                   </td>
-                  <td style={{ maxWidth: 260, fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                    {(r.responsibilities || []).join('; ')}
+                  <td style={{ maxWidth: 260, fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+                    {(r.responsibilities || []).length > 0 ? (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
+                        {r.responsibilities.map((resp, i) => (
+                          <span key={i} style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem' }}>
+                            <span style={{ color: 'var(--accent2)', fontSize: '0.6rem' }}>●</span>
+                            {resp}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <span style={{ color: 'var(--muted)' }}>—</span>
+                    )}
                   </td>
                 </tr>
               ))}
@@ -140,7 +191,7 @@ export default function Volunteers() {
         {rows.length === 0 && (
           <div className="empty-state">
             <div className="empty-state-icon">◑</div>
-            <p>No assignments.</p>
+            <p>No assignments yet.</p>
           </div>
         )}
       </div>

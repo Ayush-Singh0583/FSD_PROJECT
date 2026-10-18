@@ -59,14 +59,22 @@ export default function Submissions() {
     }
   };
 
+  const rankStyles = {
+    1: { background: 'rgba(245, 158, 11, 0.12)', color: '#fbbf24', borderColor: 'rgba(245, 158, 11, 0.25)' },
+    2: { background: 'rgba(148, 163, 184, 0.12)', color: '#94a3b8', borderColor: 'rgba(148, 163, 184, 0.25)' },
+    3: { background: 'rgba(180, 83, 9, 0.12)', color: '#d97706', borderColor: 'rgba(180, 83, 9, 0.25)' },
+  };
+
+  const rankEmoji = { 1: '🥇', 2: '🥈', 3: '🥉' };
+
   return (
     <div className="page-enter">
-      <h1 className="page-title">Hackathon submissions</h1>
+      <h1 className="page-title">Hackathon Submissions</h1>
       <p className="page-sub">Team project submission with optional file upload (stored on server).</p>
       {err && <div className="alert alert-error">{err}</div>}
       {msg && <div className="msg-success">{msg}</div>}
 
-      <div className="panel">
+      <div className="panel" style={{ maxWidth: 360 }}>
         <label>
           Event
           <select value={eventId} onChange={(e) => setEventId(e.target.value)}>
@@ -80,14 +88,27 @@ export default function Submissions() {
       </div>
 
       <form className="panel" onSubmit={createTeam}>
-        <h3 style={{ marginTop: 0 }}>Create team</h3>
-        <label>
-          Team name
-          <input value={teamName} onChange={(e) => setTeamName(e.target.value)} required placeholder="e.g. Code Crusaders" />
-        </label>
-        <button type="submit" className="btn btn-primary" style={{ marginTop: '0.5rem' }}>
-          Create team
-        </button>
+        <h3 className="panel-title">
+          <span className="panel-title-icon">👥</span> Create Team
+        </h3>
+        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-end' }}>
+          <label style={{ flex: 1 }}>
+            Team name
+            <input value={teamName} onChange={(e) => setTeamName(e.target.value)} required placeholder="e.g. Code Crusaders" />
+          </label>
+          <button type="submit" className="btn btn-primary" style={{ marginBottom: '1px' }}>
+            Create
+          </button>
+        </div>
+        {teams.length > 0 && (
+          <div style={{ marginTop: '0.75rem', display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+            {teams.map((t) => (
+              <span key={t._id} className="badge badge-info" style={{ fontSize: '0.72rem' }}>
+                {t.name}
+              </span>
+            ))}
+          </div>
+        )}
       </form>
 
       {teams.length > 0 && events.length > 0 && (
@@ -95,7 +116,14 @@ export default function Submissions() {
       )}
 
       <div className="panel">
-        <h3 style={{ marginTop: 0 }}>Submissions</h3>
+        <h3 className="panel-title">
+          <span className="panel-title-icon">▲</span> Submissions
+          {subs.length > 0 && (
+            <span className="badge" style={{ marginLeft: 'auto', fontSize: '0.7rem' }}>
+              {subs.length} project{subs.length !== 1 ? 's' : ''}
+            </span>
+          )}
+        </h3>
         <div className="table-wrap">
           <table>
             <thead>
@@ -109,18 +137,23 @@ export default function Submissions() {
             <tbody>
               {subs.map((s) => (
                 <tr key={s._id}>
-                  <td style={{ fontWeight: 500 }}>{s.title}</td>
+                  <td style={{ fontWeight: 600 }}>{s.title}</td>
                   <td>{s.team?.name}</td>
-                  <td>{s.totalScore != null ? s.totalScore : '—'}</td>
+                  <td>
+                    {s.totalScore != null ? (
+                      <span style={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{s.totalScore}</span>
+                    ) : (
+                      <span style={{ color: 'var(--muted)' }}>—</span>
+                    )}
+                  </td>
                   <td>
                     {s.rank != null ? (
-                      <span className="badge" style={
-                        s.rank === 1 ? { background: 'rgba(245, 158, 11, 0.15)', color: '#fbbf24', borderColor: 'rgba(245, 158, 11, 0.3)' } :
-                        s.rank === 2 ? { background: 'rgba(148, 163, 184, 0.15)', color: '#94a3b8', borderColor: 'rgba(148, 163, 184, 0.3)' } :
-                        s.rank === 3 ? { background: 'rgba(180, 83, 9, 0.15)', color: '#d97706', borderColor: 'rgba(180, 83, 9, 0.3)' } :
-                        {}
-                      }>#{s.rank}</span>
-                    ) : '—'}
+                      <span className="badge" style={rankStyles[s.rank] || {}}>
+                        {rankEmoji[s.rank] || ''} #{s.rank}
+                      </span>
+                    ) : (
+                      <span style={{ color: 'var(--muted)' }}>—</span>
+                    )}
                   </td>
                 </tr>
               ))}
